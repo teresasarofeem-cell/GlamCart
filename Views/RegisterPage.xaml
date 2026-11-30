@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.RegisterPage"
+    BackgroundColor="#FFF0F5"
+    Title="Register">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20">
+
+            <Label
+                Text="GlamCart"
+                FontSize="40"
+                FontAttributes="Bold"
+                TextColor="#B84B79"
+                HorizontalOptions="Center"
+                Margin="0,30,0,0" />
+
+            <Label
+                Text="Create your beauty account!"
+                FontSize="16"
+                TextColor="#995E76"
+                HorizontalOptions="Center" />
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                StrokeThickness="1"
+                Padding="25"
+                Margin="0,20,0,0">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="25" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Create Account"
+                        FontSize="25"
+                        FontAttributes="Bold"
+                        TextColor="#B84B79"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        Text="Full Name"
+                        TextColor="#6D4B5B" />
+
+                    <Entry
+                        x:Name="FullNameEntry"
+                        Placeholder="Enter your full name"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Username"
+                        TextColor="#6D4B5B" />
+
+                    <Entry
+                        x:Name="UsernameEntry"
+                        Placeholder="Choose a username"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Email"
+                        TextColor="#6D4B5B" />
+
+                    <Entry
+                        x:Name="EmailEntry"
+                        Placeholder="Enter your email"
+                        Keyboard="Email"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Password"
+                        TextColor="#6D4B5B" />
+
+                    <Entry
+                        x:Name="PasswordEntry"
+                        Placeholder="Create a password"
+                        IsPassword="True"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Confirm Password"
+                        TextColor="#6D4B5B" />
+
+                    <Entry
+                        x:Name="ConfirmPasswordEntry"
+                        Placeholder="Confirm your password"
+                        IsPassword="True"
+                        BackgroundColor="#FFF0F5"
+                        TextColor="#333333" />
+
+                    <Button
+                        Text="Create Account"
+                        BackgroundColor="#D96C9B"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="50"
+                        Margin="0,15,0,0"
+                        Clicked="OnRegisterClicked" />
+
+                    <Button
+                        Text="Already have an account? Login"
+                        BackgroundColor="Transparent"
+                        TextColor="#B84B79"
+                        Clicked="OnLoginClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

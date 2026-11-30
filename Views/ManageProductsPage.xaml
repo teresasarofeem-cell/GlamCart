@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.ManageProductsPage"
+    Title="Manage Products"
+    BackgroundColor="#FFF0F5">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="15">
+
+        <!-- Page heading -->
+        <VerticalStackLayout Grid.Row="0" Spacing="6">
+
+            <Label
+                Text="Manage Products"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#B84B79" />
+
+            <Label
+                Text="Add, edit, and manage your makeup inventory"
+                FontSize="14"
+                TextColor="#995E76" />
+
+        </VerticalStackLayout>
+
+        <!-- Add product button -->
+        <Button
+            Grid.Row="1"
+            Text="+ Add New Product"
+            BackgroundColor="#D96C9B"
+            TextColor="White"
+            CornerRadius="15"
+            HeightRequest="52"
+            Clicked="OnAddProductClicked" />
+
+        <!-- Product list -->
+        <CollectionView
+            x:Name="ProductsCollectionView"
+            Grid.Row="2"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No products found."
+                    TextColor="#995E76"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#F5C6D8"
+                        StrokeThickness="1"
+                        Padding="15"
+                        Margin="0,0,0,12">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="{Binding Name}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#B84B79" />
+
+                            <Label
+                                Text="{Binding Category}"
+                                FontSize="13"
+                                TextColor="#995E76" />
+
+                            <Label
+                                Text="{Binding Price, StringFormat='Price: ${0:F2}'}"
+                                FontSize="15"
+                                TextColor="#333333" />
+
+                            <Label
+                                Text="{Binding Stock, StringFormat='In Stock: {0}'}"
+                                FontSize="15"
+                                TextColor="#333333" />
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Button
+                                    Text="Edit"
+                                    BackgroundColor="#D96C9B"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEditProductClicked"
+                                    HorizontalOptions="Fill"
+                                    WidthRequest="110" />
+
+                                <Button
+                                    Text="Delete"
+                                    BackgroundColor="#F8C8DC"
+                                    TextColor="#B84B79"
+                                    CornerRadius="10"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnDeleteProductClicked"
+                                    HorizontalOptions="Fill"
+                                    WidthRequest="110" />
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

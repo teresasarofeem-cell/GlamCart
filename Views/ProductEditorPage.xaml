@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.ProductEditorPage"
+    Title="Product Editor"
+    BackgroundColor="#FFF0F5">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="22"
+            Spacing="16">
+
+            <Label
+                x:Name="PageTitleLabel"
+                Text="Add New Product"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#B84B79" />
+
+            <Label
+                Text="Enter your makeup product details"
+                FontSize="14"
+                TextColor="#995E76" />
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                StrokeThickness="1"
+                Padding="20">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Product Name"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="NameEntry"
+                        Placeholder="Example: Power Grip Primer"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Category"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Picker
+                        x:Name="CategoryPicker"
+                        Title="Select a category"
+                        TextColor="#333333">
+
+                        <Picker.Items>
+                            <x:String>Primer</x:String>
+                            <x:String>Foundation</x:String>
+                            <x:String>Concealer</x:String>
+                            <x:String>Blush</x:String>
+                            <x:String>Lips</x:String>
+                            <x:String>Eyes</x:String>
+                            <x:String>Brows</x:String>
+                            <x:String>Setting</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <Label
+                        Text="Price ($)"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="PriceEntry"
+                        Placeholder="Example: 11.00"
+                        Keyboard="Numeric"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Stock Quantity"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="StockEntry"
+                        Placeholder="Example: 30"
+                        Keyboard="Numeric"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Description"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Editor
+                        x:Name="DescriptionEditor"
+                        Placeholder="Describe the product..."
+                        HeightRequest="100"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Available Shades"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="ShadesEntry"
+                        Placeholder="Example: Light, Medium, Deep"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="Separate shades with commas. Leave blank if the product has no shades."
+                        FontSize="12"
+                        TextColor="#995E76" />
+
+                    <Label
+                        Text="Image Filename"
+                        TextColor="#B84B79"
+                        FontAttributes="Bold" />
+
+                    <Entry
+                        x:Name="ImageEntry"
+                        Placeholder="Example: primer.png"
+                        TextColor="#333333" />
+
+                    <Label
+                        Text="We'll add the actual makeup images later."
+                        FontSize="12"
+                        TextColor="#995E76" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <CheckBox
+                            x:Name="FeaturedCheckBox"
+                            Color="#D96C9B" />
+
+                        <Label
+                            Text="Featured Product"
+                            VerticalOptions="Center"
+                            TextColor="#333333" />
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                x:Name="SaveProductButton"
+                Text="Save Product"
+                BackgroundColor="#D96C9B"
+                TextColor="White"
+                CornerRadius="15"
+                HeightRequest="55"
+                Clicked="OnSaveProductClicked" />
+
+            <Button
+                Text="Cancel"
+                BackgroundColor="#F8C8DC"
+                TextColor="#B84B79"
+                CornerRadius="15"
+                HeightRequest="50"
+                Clicked="OnCancelClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

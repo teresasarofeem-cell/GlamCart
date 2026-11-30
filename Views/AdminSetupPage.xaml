@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.AdminSetupPage"
+    Title="Admin Setup"
+    BackgroundColor="#FFF0F5">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="18"
+            VerticalOptions="Center">
+
+            <Label
+                Text="GlamCart Admin Setup"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#B84B79"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Create the first administrator account"
+                FontSize="15"
+                TextColor="#995E76"
+                HorizontalTextAlignment="Center" />
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                StrokeThickness="1"
+                Padding="22">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Administrator Information"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#B84B79" />
+
+                    <Entry
+                        x:Name="FullNameEntry"
+                        Placeholder="Full name"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Entry
+                        x:Name="UsernameEntry"
+                        Placeholder="Admin username"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Entry
+                        x:Name="EmailEntry"
+                        Placeholder="Email address"
+                        Keyboard="Email"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Entry
+                        x:Name="PasswordEntry"
+                        Placeholder="Password (at least 8 characters)"
+                        IsPassword="True"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Entry
+                        x:Name="ConfirmPasswordEntry"
+                        Placeholder="Confirm password"
+                        IsPassword="True"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Button
+                        x:Name="CreateAdminButton"
+                        Text="Create Admin Account"
+                        BackgroundColor="#D96C9B"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="55"
+                        Clicked="OnCreateAdminClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Administrator setup is available only during initial store configuration."
+                FontSize="12"
+                TextColor="#995E76"
+                HorizontalTextAlignment="Center" />
+
+            <Button
+                Text="Back to Login"
+                BackgroundColor="Transparent"
+                TextColor="#B84B79"
+                Clicked="OnBackToLoginClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

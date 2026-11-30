@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.CheckoutPage"
+    Title="Checkout"
+    BackgroundColor="#FFF0F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="18">
+
+            <Label
+                Text="GlamCart Checkout"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#B84B79"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Almost time for your glam!"
+                FontSize="15"
+                TextColor="#995E76"
+                HorizontalOptions="Center" />
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                Padding="20">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Shipping Information"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#B84B79" />
+
+                    <Label
+                        Text="Full Name"
+                        TextColor="#333333" />
+
+                    <Entry
+                        x:Name="FullNameEntry"
+                        Placeholder="Enter your full name"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Label
+                        Text="Shipping Address"
+                        TextColor="#333333" />
+
+                    <Entry
+                        x:Name="AddressEntry"
+                        Placeholder="Street address"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Label
+                        Text="City"
+                        TextColor="#333333" />
+
+                    <Entry
+                        x:Name="CityEntry"
+                        Placeholder="Enter city"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Label
+                        Text="State"
+                        TextColor="#333333" />
+
+                    <Entry
+                        x:Name="StateEntry"
+                        Placeholder="Enter state"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                    <Label
+                        Text="ZIP Code"
+                        TextColor="#333333" />
+
+                    <Entry
+                        x:Name="ZipEntry"
+                        Placeholder="Enter ZIP code"
+                        Keyboard="Numeric"
+                        MaxLength="5"
+                        TextColor="#333333"
+                        BackgroundColor="#FFF0F5" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                Padding="20">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Order Summary"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#B84B79" />
+
+                    <Label
+                        x:Name="ItemCountLabel"
+                        Text="Items: 0"
+                        TextColor="#333333"
+                        FontSize="15" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label
+                            Text="Total:"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#333333" />
+
+                        <Label
+                            x:Name="TotalLabel"
+                            Grid.Column="1"
+                            Text="$0.00"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#B84B79" />
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Demo checkout only — no real payments are processed."
+                FontSize="12"
+                TextColor="#995E76"
+                HorizontalTextAlignment="Center" />
+
+            <Button
+                x:Name="PlaceOrderButton"
+                Text="Place My Order"
+                BackgroundColor="#D96C9B"
+                TextColor="White"
+                CornerRadius="15"
+                HeightRequest="55"
+                FontAttributes="Bold"
+                Clicked="OnPlaceOrderClicked" />
+
+            <Button
+                Text="Back to Cart"
+                BackgroundColor="Transparent"
+                TextColor="#B84B79"
+                Clicked="OnBackToCartClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.ManageOrdersPage"
+    Title="Manage Orders"
+    BackgroundColor="#FFF0F5">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="15">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="6">
+
+            <Label
+                Text="Customer Orders"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#B84B79" />
+
+            <Label
+                Text="View and manage GlamCart purchases"
+                FontSize="14"
+                TextColor="#995E76" />
+
+        </VerticalStackLayout>
+
+        <Border
+            Grid.Row="1"
+            BackgroundColor="White"
+            Stroke="#F5C6D8"
+            Padding="15">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    x:Name="TotalOrdersLabel"
+                    Text="Total Orders: --"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="#B84B79" />
+
+                <Label
+                    x:Name="TotalRevenueLabel"
+                    Text="Total Revenue: --"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="#B84B79" />
+
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView
+            x:Name="OrdersCollectionView"
+            Grid.Row="2"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No customer orders yet."
+                    TextColor="#995E76"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#F5C6D8"
+                        Padding="16"
+                        Margin="0,0,0,12">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="9">
+
+                            <Label
+                                Text="{Binding OrderID, StringFormat='Order #{0}'}"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#B84B79" />
+
+                            <Label
+                                Text="{Binding FullName, StringFormat='Customer: {0}'}"
+                                TextColor="#333333" />
+
+                            <Label
+                                Text="{Binding OrderDate, StringFormat='Date: {0:MMM dd, yyyy}'}"
+                                TextColor="#333333" />
+
+                            <Label
+                                Text="{Binding TotalAmount, StringFormat='Total: ${0:F2}'}"
+                                FontAttributes="Bold"
+                                TextColor="#333333" />
+
+                            <Label
+                                Text="{Binding ShippingAddress, StringFormat='Shipping: {0}'}"
+                                TextColor="#555555"
+                                LineBreakMode="WordWrap" />
+
+                            <Label
+                                Text="{Binding Status, StringFormat='Status: {0}'}"
+                                FontAttributes="Bold"
+                                TextColor="#B84B79" />
+
+                            <Button
+                                Text="Update Status"
+                                BackgroundColor="#D96C9B"
+                                TextColor="White"
+                                CornerRadius="12"
+                                CommandParameter="{Binding .}"
+                                Clicked="OnUpdateStatusClicked" />
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FINAL_PROJECT_GLAM.Views.BeautyAdvisorPage"
+    Title="Beauty Advisor"
+    BackgroundColor="#FFF0F5">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="20">
+
+            <Label
+                Text="GlamCart Beauty Advisor"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#B84B79"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Beauty tips inspired by today's weather"
+                FontSize="15"
+                TextColor="#995E76"
+                HorizontalTextAlignment="Center" />
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                StrokeThickness="1"
+                Padding="22">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Today's Beauty Forecast"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#B84B79"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        x:Name="TemperatureLabel"
+                        Text="--°F"
+                        FontSize="42"
+                        FontAttributes="Bold"
+                        TextColor="#D96C9B"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        x:Name="WeatherDescriptionLabel"
+                        Text="Loading weather..."
+                        FontSize="18"
+                        TextColor="#333333"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        x:Name="HumidityLabel"
+                        Text="Humidity: --%"
+                        FontSize="15"
+                        TextColor="#995E76"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#F5C6D8"
+                StrokeThickness="1"
+                Padding="22">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Your Beauty Tip"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#B84B79" />
+
+                    <Label
+                        x:Name="BeautyTipLabel"
+                        Text="Your personalized beauty tip will appear here."
+                        FontSize="16"
+                        TextColor="#333333"
+                        LineBreakMode="WordWrap" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                x:Name="RefreshWeatherButton"
+                Text="Refresh Beauty Forecast"
+                BackgroundColor="#D96C9B"
+                TextColor="White"
+                CornerRadius="15"
+                HeightRequest="55"
+                Clicked="OnRefreshWeatherClicked" />
+
+            <Label
+                Text="Weather information provided by Open-Meteo. Forecast uses a fixed Northwest Indiana location."
+                FontSize="12"
+                TextColor="#995E76"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
